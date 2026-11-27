@@ -13,15 +13,11 @@ var credential = new AzureCliCredential();
 // Create the model hosting client
 var client = new AIProjectClient(new Uri(endpoint), credential);
 
-[Description("Get the weather for a given location.")]
-static string GetWeather([Description("The location to get the weather for.")] string location)
-    => $"The weather in {location} is clear blue skies with a high of 10°C.";
-
 // Create the weather agent
 var weatherAgent = client.AsAIAgent(
     model: deploymentName,
     instructions: "You are a helpful agent giving weather information.",
-    tools: [AIFunctionFactory.Create(GetWeather)]
+    tools: [AIFunctionFactory.Create(WeatherPlugin.GetWeather)]
   );
 
 // Create the chat client
